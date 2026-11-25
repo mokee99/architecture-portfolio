@@ -5,38 +5,25 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>Woodland Retreat House | Belma Kovačević</title>
-
-        <meta
-            name="description"
-            content="A contemporary woodland retreat designed to strengthen the relationship between architecture and nature through simple forms, natural materials, and carefully framed views."
-        >
-
+        <meta name="description" content="A contemporary woodland retreat in Maribor exploring the relationship between architecture, nature, and lakeside living.">
+        <meta name="robots" content="noindex, nofollow, noimageindex">
         <meta name="theme-color" content="#ECEBEB">
 
-        <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/android-chrome-192x192.png">
-        <!-- Open Graph -->
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="Woodland Retreat House | Belma Kovačević">
-        <meta property="og:description" content="A contemporary woodland retreat designed to strengthen the relationship between architecture and nature through simple forms, natural materials, and carefully framed views.">
-        <meta property="og:url" content="https://tvoj-domen.com/">
-        <meta property="og:image" content="https://tvoj-domen.com/assets/images/opengraph.jpg">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:site_name" content="Belma Kovacevic">
-        <meta property="og:locale" content="en_US">
+        <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon/android-chrome-192x192.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
 
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/project.css">
+        <link rel="stylesheet" href="./css/global.css">
+        <link rel="stylesheet" href="./css/components.css">
+        <link rel="stylesheet" href="./css/project.css">
 
-        <script src="../js/menu.js" defer></script>
-        <script src="../js/project.js" defer></script>
+        <script src="./js/components.js" defer></script>
+        <script src="./js/project.js" defer></script>
     </head>
 
     <body>
 
-        <div id="menu-component" data-menu="../menu.html"></div>
+        <div id="navbar-container"></div>
 
         <section class="project-hero">
             <div class="project-hero-main">
@@ -45,17 +32,17 @@
                     <picture>
                         <source
                             media="(max-width: 767px)"
-                            srcset="../assets/images/project-one/pr-one-hero-mobile.webp"
+                            srcset="./assets/images/project-one/pr-one-hero-mobile.webp"
                         >
 
                         <source
                             media="(max-width: 991px)"
-                            srcset="../assets/images/project-one/pr-one-hero-tablet.webp"
+                            srcset="./assets/images/project-one/pr-one-hero-tablet.webp"
                         >
 
                         <img
                             class="pr-hero-img"
-                            src="../assets/images/project-one/pr-one-hero-desktop.webp"
+                            src="./assets/images/project-one/pr-one-hero-desktop.webp"
                             alt="Woodland Retreat House"
                         >
                     </picture>
@@ -95,7 +82,7 @@
                     <div class="intro-image-wrapper reveal reveal-delay">
                         <img
                             class="intro-img"
-                            src="../assets/images/project-one/pr-one-axonometric.webp"
+                            src="./assets/images/project-one/pr-one-axonometric.webp"
                             alt="Axonometric view"
                         >
                     </div>
@@ -134,7 +121,7 @@
                         <div class="concept-content-img reveal reveal-delay">
                             <img
                                 class="concept-md-image"
-                                src="../assets/images/project-one/pr-one-interior-living.webp"
+                                src="./assets/images/project-one/pr-one-interior-living.webp"
                                 alt="Outdoor living"
                             >
                         </div>
@@ -143,7 +130,7 @@
                     <div class="concept-image-wrapper reveal reveal-delay">
                         <img
                             class="concept-big-img"
-                            src="../assets/images/project-one/pr-one-interior-bedroom.webp"
+                            src="./assets/images/project-one/pr-one-interior-bedroom.webp"
                             alt="Interior view"
                         >
                     </div>
@@ -173,7 +160,7 @@
                     <div class="drawings-images-wrapper reveal reveal-delay">
                         <img
                             class="drawings-img"
-                            src="../assets/images/project-one/pr-one-floor-plans.webp"
+                            src="./assets/images/project-one/pr-one-floor-plans.webp"
                             alt="Floor plans"
                         >
                     </div>
@@ -187,34 +174,20 @@
                 <div class="pr-nav-main">
 
                     <div class="pr-nav-content reveal">
-                        <span class="next-pr-label">
-                            NEXT PROJECT
-                        </span>
-
-                        <h3 class="next-pr-heading">
-                            Cafe Interior in New Belgrade
-                        </h3>
-
-                        <a
-                            href="project-three.html"
-                            class="next-pr-link"
-                        >
-                            VIEW PROJECT
-                        </a>
+                        <span class="next-pr-label">NEXT PROJECT</span>
+                        <h3 class="next-pr-heading">Cafe Interior in New Belgrade</h3>
+                        <a href="project-three.html" class="next-pr-link">VIEW PROJECT</a>
                     </div>
 
-                    <div class="pr-nav-image-wrapper reveal reveal-delay">
-                        <img class="pr-next-img" src="../assets/images/project-one/pr-three-next-project.webp" alt="Cafe Interior in New Belgrade">
-                    </div>
+                    <a href="project-three.html" class="pr-nav-image-wrapper reveal reveal-delay">
+                        <img class="pr-next-img" src="./assets/images/project-one/pr-three-next-project.webp" alt="Cafe Interior in New Belgrade">
+                    </a>
 
                 </div>
             </div>
         </section>
 
-        <div
-            id="footer-component"
-            data-footer="../footer.html"
-        ></div>
+        <div id="footer-container"></div>
 
     </body>
 </html>

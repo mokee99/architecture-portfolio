@@ -4,11 +4,7 @@ window.addEventListener("load", () => {
     });
 });
 
-window.addEventListener("load", () => {
-    requestAnimationFrame(() => {
-        document.body.classList.add("is-loaded");
-    });
-});
+
 
 const revealElements = document.querySelectorAll(
     ".reveal-up, .reveal-project, .reveal-cta"
@@ -35,8 +31,6 @@ revealElements.forEach((element) => {
     revealObserver.observe(element);
 });
 
-
-
 const aboutSection = document.querySelector(".section-about");
 const aboutSticky = document.querySelector(".about-sticky");
 
@@ -47,15 +41,19 @@ function setAboutSectionHeight() {
         return;
     }
 
-    if (window.innerWidth > 767) {
+    const isLandscape = window.matchMedia(
+        "(max-width: 992px) and (orientation: landscape) and (max-height: 500px)"
+    ).matches;
+
+    const isMobile = window.innerWidth <= 767 || isLandscape;
+
+    if (!isMobile) {
         aboutSection.style.height = "";
         aboutScrollDistance = aboutSection.offsetHeight - window.innerHeight;
         return;
     }
 
-    const isLandscape = window.innerWidth > window.innerHeight;
-
-    aboutScrollDistance = isLandscape ? 140 : 220;
+    aboutScrollDistance = isLandscape ? 140 : 180;
 
     const stickyHeight = aboutSticky.offsetHeight;
 
@@ -63,32 +61,16 @@ function setAboutSectionHeight() {
 }
 
 function updateAboutSection() {
-    if (!aboutSection) {
+    if (!aboutSection || aboutScrollDistance <= 0) {
         return;
     }
 
     const sectionRect = aboutSection.getBoundingClientRect();
 
-    let progress;
-
-    if (window.innerWidth <= 767) {
-        progress = Math.min(
-            Math.max(-sectionRect.top / aboutScrollDistance, 0),
-            1
-        );
-    } else {
-        const scrollDistance = aboutSection.offsetHeight - window.innerHeight;
-
-        if (scrollDistance <= 0) {
-            aboutSection.classList.remove("is-second-text");
-            return;
-        }
-
-        progress = Math.min(
-            Math.max(-sectionRect.top / scrollDistance, 0),
-            1
-        );
-    }
+    const progress = Math.min(
+        Math.max(-sectionRect.top / aboutScrollDistance, 0),
+        1
+    );
 
     if (progress >= 0.4) {
         aboutSection.classList.add("is-second-text");
@@ -112,3 +94,16 @@ window.addEventListener("load", initializeAboutSection);
 
 initializeAboutSection();
 
+
+
+window.addEventListener("load", () => {
+    if (window.location.hash === "#contact") {
+        const contactSection = document.querySelector("#contact");
+
+        if (contactSection) {
+            contactSection.scrollIntoView({
+                behavior: "instant",
+            });
+        }
+    }
+});

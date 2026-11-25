@@ -1,3 +1,5 @@
+/* NAVBAR */ 
+
 function initMenu() {
     const menuButton = document.querySelector(".menu-btn");
     const closeButton = document.querySelector(".close-btn");
@@ -31,7 +33,26 @@ function initMenu() {
     }
 
     navLinks.forEach((link) => {
-        link.addEventListener("click", closeMenu);
+        link.addEventListener("click", (event) => {
+            const target = document.getElementById(link.hash.slice(1));
+
+            closeMenu();
+
+            if (!target) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    target.scrollIntoView({
+                        behavior: link.hash === "#contact" ? "instant" : "smooth",
+                    });
+
+                    history.pushState(null, "", link.hash);
+                });
+            });
+        });
     });
 
     document.addEventListener("keydown", (event) => {
@@ -44,39 +65,23 @@ function initMenu() {
     });
 }
 
-function loadMenu() {
-    const menuComponent = document.querySelector("#menu-component");
+function loadNavbar() {
+    const navbarContainer = document.querySelector("#navbar-container");
 
-    if (!menuComponent) return;
+    if (!navbarContainer) return;
 
-    const menuPath = menuComponent.dataset.menu;
-
-    if (!menuPath) {
-        console.error("Menu path is missing.");
-        return;
-    }
-
-    fetch(menuPath, {
+    fetch("./components/navbar.html", {
         cache: "no-store",
     })
         .then((response) => {
             if (!response.ok) {
-                throw new Error("Menu could not be loaded.");
+                throw new Error("Navbar could not be loaded.");
             }
 
             return response.text();
         })
         .then((html) => {
-            menuComponent.innerHTML = html;
-
-            const isProjectPage = window.location.pathname.includes("/projects/");
-            const homePath = isProjectPage ? "../index.html" : "./index.html";
-
-            document.querySelectorAll("[data-section]").forEach((link) => {
-                const section = link.dataset.section;
-                link.href = `${homePath}#${section}`;
-            });
-
+            navbarContainer.innerHTML = html;
             initMenu();
         })
         .catch((error) => {
@@ -84,13 +89,15 @@ function loadMenu() {
         });
 }
 
+// FOOTER
+
 function initFooterReveal() {
-    const footer = document.querySelector("#footer-component .footer");
+    const footer = document.querySelector("#footer-container .footer");
     const footerHeading = document.querySelector(
-        "#footer-component .footer-heading-reveal"
+        "#footer-container .footer-heading-reveal"
     );
     const footerInfo = document.querySelector(
-        "#footer-component .footer-info-reveal"
+        "#footer-container .footer-info-reveal"
     );
 
     if (!footer || !footerHeading || !footerInfo) {
@@ -134,18 +141,11 @@ function initFooterReveal() {
 }
 
 function loadFooter() {
-    const footerComponent = document.querySelector("#footer-component");
+    const footerContainer = document.querySelector("#footer-container");
 
-    if (!footerComponent) return;
+    if (!footerContainer) return;
 
-    const footerPath = footerComponent.dataset.footer;
-
-    if (!footerPath) {
-        console.error("Footer path is missing.");
-        return;
-    }
-
-    fetch(footerPath, {
+    fetch("./components/footer.html", {
         cache: "no-store",
     })
         .then((response) => {
@@ -156,53 +156,7 @@ function loadFooter() {
             return response.text();
         })
         .then((html) => {
-            footerComponent.innerHTML = html;
-
-            const isProjectPage = window.location.pathname.includes("/projects/");
-
-            const assetsPath = isProjectPage
-                ? "../assets/images/home/footer-logo.svg"
-                : "./assets/images/home/footer-logo.svg";
-
-            const logo = document.querySelector(
-                "#footer-component [data-footer-logo]"
-            );
-
-            if (logo) {
-                logo.src = assetsPath;
-            }
-
-            const homePath = isProjectPage
-                ? "../index.html"
-                : "./index.html";
-
-            document
-                .querySelectorAll("#footer-component [data-section]")
-                .forEach((link) => {
-                    const section = link.dataset.section;
-                    link.href = `${homePath}#${section}`;
-                });
-
-            const scrollTopLink = document.querySelector(
-                "#footer-component [data-scroll-top]"
-            );
-
-            if (scrollTopLink) {
-                if (isProjectPage) {
-                    scrollTopLink.href = "../index.html#hero";
-                } else {
-                    scrollTopLink.href = "#hero";
-
-                    scrollTopLink.addEventListener("click", (event) => {
-                        event.preventDefault();
-
-                        document.querySelector("#hero")?.scrollIntoView({
-                            behavior: "smooth",
-                        });
-                    });
-                }
-            }
-
+            footerContainer.innerHTML = html;
             initFooterReveal();
         })
         .catch((error) => {
@@ -210,5 +164,29 @@ function loadFooter() {
         });
 }
 
-loadMenu();
+function initContactNavigation() {
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href="./index.html#contact"]');
+
+        if (!link) return;
+
+        const contactSection = document.querySelector("#contact");
+
+        if (!contactSection) return;
+
+        event.preventDefault();
+
+        contactSection.scrollIntoView({
+            behavior: "instant",
+        });
+
+        history.pushState(null, "", "#contact");
+    });
+}
+
+
+// INITIALIZATION
+
+loadNavbar();
 loadFooter();
+initContactNavigation();

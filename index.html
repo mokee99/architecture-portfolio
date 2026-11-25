@@ -1,35 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Belma Kovačević | Architect & Architectural Designer</title>
-        <meta name="description" content="Portfolio of Belma Kovačević, architect and architectural designer. Explore residential, commercial, and conceptual projects focused on thoughtful design, functionality, and contemporary architecture.">
-        <meta name="theme-color" content="#ECEBEB">
-        <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon/android-chrome-192x192.png">
-        <!-- Open Graph -->
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="Belma Kovacevic | Architecture Portfolio">
-        <meta property="og:description" content="Architecture portfolio featuring residential, interior, and conceptual design projects.">
-        <meta property="og:url" content="https://tvoj-domen.com/">
-        <meta property="og:image" content="https://tvoj-domen.com/assets/images/opengraph.jpg">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:site_name" content="Belma Kovacevic">
-        <meta property="og:locale" content="en_US">
-        <link rel="stylesheet" href="./css/style.css">
-        <link rel="stylesheet" href="./css/home.css">
-        <script src="./js/menu.js" defer></script>
-        <script src="./js/main.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Belma Kovačević | Architecture Portfolio</title>
+    <meta name="description" content="Architecture portfolio of Belma Kovačević, featuring selected residential, interior, landscape, and conceptual design projects.">
+    <meta name="robots" content="noindex, nofollow, noimageindex">
+    <meta name="theme-color" content="#ECEBEB">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon/android-chrome-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/home.css">
+
+    <script src="./js/components.js" defer></script>
+    <script src="./js/home.js" defer></script>
     </head>
     <body>
 
-        <div id="menu-component" data-menu="./menu.html"></div>
+        <div id="navbar-container"></div>
 
 
-        <section class="section-hero">
+        <section id="hero" class="section-hero">
             <div class="container-lg">
                 <div class="hero-content-wrapper">
                     <div class="hero-heading-mask">
@@ -72,7 +68,7 @@
 
     <div class="project-main-wrapper">
 
-        <a class="project-card reveal-project" href="./projects/project-one.html">
+        <a class="project-card reveal-project" href="./project-one.html">
             <div class="project-reveal-inner">
                 <picture>
                     <source media="(max-width: 767px)" srcset="./assets/images/home/project-one-mobile.webp">
@@ -90,7 +86,7 @@
             </div>
         </a>
 
-        <a class="project-card reveal-project" href="./projects/project-two.html">
+        <a class="project-card reveal-project" href="./project-two.html">
             <div class="project-reveal-inner">
                 <picture>
                     <source media="(max-width: 767px)" srcset="./assets/images/home/project-two-mobile.webp">
@@ -108,7 +104,7 @@
             </div>
         </a>
 
-        <a class="project-card reveal-project" href="./projects/project-three.html">
+        <a class="project-card reveal-project" href="./project-three.html">
             <div class="project-reveal-inner">
                 <picture>
                     <source media="(max-width: 767px)" srcset="./assets/images/home/project-three-mobile.webp">
@@ -126,7 +122,7 @@
             </div>
         </a>
 
-        <a class="project-card reveal-project" href="./projects/project-four.html">
+        <a class="project-card reveal-project" href="./project-four.html">
             <div class="project-reveal-inner">
                 <picture>
                     <source media="(max-width: 767px)" srcset="./assets/images/home/project-four-mobile.webp">
@@ -144,7 +140,7 @@
             </div>
         </a>
 
-        <a class="project-card reveal-project" href="./projects/project-five.html">
+        <a class="project-card reveal-project" href="./project-five.html">
             <div class="project-reveal-inner">
                 <picture>
                     <source media="(max-width: 767px)" srcset="./assets/images/home/project-five-mobile.webp">
@@ -211,7 +207,7 @@
     </div>
 </section>
 
-        <div id="footer-component" data-footer="./footer.html"></div>
+        <div id="footer-container"></div>
 
     </body>
 
