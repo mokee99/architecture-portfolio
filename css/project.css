@@ -118,6 +118,10 @@
     .pr-location {
         font-size: 18px;
     }
+
+    .two-heading {
+        max-width: 450px;
+    }
 }
 
 /* MOBILE */
@@ -551,6 +555,10 @@
 
     .is-two {
         width: 100%;
+    }
+
+    .spatial-par {
+        max-width: 250px;
     }
 }
 

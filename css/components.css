@@ -232,6 +232,10 @@ body.menu-open {
     font-size: 20px;
 }
 
+.footer-logo {
+    height: auto;
+}
+
 /* FOOTER REVEAL */
 
 .footer-heading-reveal {
