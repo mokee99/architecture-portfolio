@@ -1,10 +1,34 @@
-window.addEventListener("load", () => {
+/* HERO */
+
+async function initHeroAnimation() {
+    if (!document.documentElement.classList.contains("hero-intro")) {
+        return;
+    }
+
+    const heroImage = document.querySelector(".hero-image");
+
+    if (heroImage) {
+        await Promise.race([
+            heroImage.decode().catch(() => {}),
+            new Promise((resolve) => {
+                window.setTimeout(resolve, 1000);
+            })
+        ]);
+    }
+
     requestAnimationFrame(() => {
         document.body.classList.add("is-loaded");
+
+        window.setTimeout(() => {
+            document.documentElement.classList.remove("hero-intro");
+        }, 2400);
     });
-});
+}
+
+initHeroAnimation();
 
 
+/* SCROLL REVEAL */
 
 const revealElements = document.querySelectorAll(
     ".reveal-up, .reveal-project, .reveal-cta"
@@ -30,6 +54,9 @@ const revealObserver = new IntersectionObserver(
 revealElements.forEach((element) => {
     revealObserver.observe(element);
 });
+
+
+/* ABOUT */
 
 const aboutSection = document.querySelector(".section-about");
 const aboutSticky = document.querySelector(".about-sticky");
@@ -95,6 +122,7 @@ window.addEventListener("load", initializeAboutSection);
 initializeAboutSection();
 
 
+/* CONTACT NAVIGATION */
 
 window.addEventListener("load", () => {
     if (window.location.hash === "#contact") {

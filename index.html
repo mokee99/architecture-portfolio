@@ -32,6 +32,18 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
 
+    <script>
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("hero-intro");
+
+            window.setTimeout(() => {
+                if (!document.body?.classList.contains("is-loaded")) {
+                    document.documentElement.classList.remove("hero-intro");
+                }
+            }, 4000);
+        }
+    </script>
+
     <link rel="stylesheet" href="./css/global.css">
     <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/home.css">
