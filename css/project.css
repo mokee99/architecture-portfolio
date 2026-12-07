@@ -168,6 +168,10 @@
     flex-shrink: 1;
 }
 
+.intro-img {
+    height: auto;
+}
+
 /* TABLET */
 
 @media (max-width: 992px) {
@@ -268,6 +272,10 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
+}
+
+.ilustration {
+    height: auto;
 }
 
 /* SMALL DESKTOP */
@@ -384,6 +392,11 @@
     flex-shrink: 1;
 }
 
+.concept-md-image,
+.concept-big-img {
+    height: auto;
+}
+
 /* TABLET */
 
 @media (max-width: 992px) {
@@ -427,6 +440,10 @@
 .drawings-images-wrapper {
     max-width: 800px;
     width: 100%;
+    height: auto;
+}
+
+.drawings-img {
     height: auto;
 }
 
@@ -622,6 +639,10 @@
     height: auto;
 }
 
+.pr-next-img {
+    height: auto;
+}
+
 /* TABLET */
 
 @media (max-width: 992px) {
@@ -672,6 +693,10 @@
 
 .image-cin-wrapper {
     max-width: 1920px;
+    height: auto;
+}
+
+.cinematic-image {
     height: auto;
 }
 

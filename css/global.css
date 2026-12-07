@@ -8,48 +8,51 @@
 
 @font-face {
     font-family: "Taviraj";
-    src: url("../assets/fonts/Taviraj-Bold.ttf") format("truetype");
-    font-weight: 700;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "Taviraj";
-    src: url("../assets/fonts/Taviraj-ExtraBold.ttf") format("truetype");
-    font-weight: 800;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "Taviraj";
-    src: url("../assets/fonts/Taviraj-Medium.ttf") format("truetype");
-    font-weight: 500;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "Taviraj";
-    src: url("../assets/fonts/Taviraj-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "Taviraj";
-    src: url("../assets/fonts/Taviraj-Light.ttf") format("truetype");
+    src: url("../assets/fonts/Taviraj-Light.woff2") format("woff2");
     font-weight: 300;
     font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Taviraj";
+    src: url("../assets/fonts/Taviraj-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Taviraj";
+    src: url("../assets/fonts/Taviraj-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Taviraj";
+    src: url("../assets/fonts/Taviraj-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Taviraj";
+    src: url("../assets/fonts/Taviraj-ExtraBold.woff2") format("woff2");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
     font-family: "Urbanist";
-    src: url("../assets/fonts/Urbanist-VariableFont_wght.ttf") format("truetype");
+    src: url("../assets/fonts/Urbanist-VariableFont_wght.woff2") format("woff2");
     font-weight: 100 900;
     font-style: normal;
+    font-display: swap;
 }
-
-
-
 
 :root {
     --clr-grey: #ECEBEB;
