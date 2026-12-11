@@ -21,7 +21,7 @@
 .menu-btn {
     width: 120px;
     height: 40px;
-    background-color: var(--clr-dark-grey);
+    background-color: var(--clr-black);
     color: var(--clr-grey);
     border-radius: 50px;
 }
